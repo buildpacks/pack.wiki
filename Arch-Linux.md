@@ -17,7 +17,7 @@ passwd archie
 
 # add non-root user to sudoers
 pacman -Sy sudo
-echo 'archie ALL=(ALL:ALL) ALL' >> /etc/sudoers
+echo 'archie ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 # switch to non-root user
 su - archie
