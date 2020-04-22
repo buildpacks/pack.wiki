@@ -30,9 +30,20 @@ su - archie
 sudo pacman -Sy git base-devel libffi
 
 # install pack-cli
+cd ~
 git clone https://aur.archlinux.org/pack-cli.git
 cd pack-cli
 makepkg -sri
 
 # uninstall pack-cli
+sudo pacman -R pack-cli
+
+# install pack-cli-bin
+cd ~
+git clone https://aur.archlinux.org/pack-cli-bin.git
+cd pack-cli-bin
+makepkg -sri
+
+# uninstall pack-cli-bin
+sudo pacman -R pack-cli-bin
 ```
