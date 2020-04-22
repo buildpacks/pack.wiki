@@ -1,4 +1,4 @@
-## Testing PKGBUILD
+## Testing
 
 ### Prerequisites
 
@@ -46,4 +46,48 @@ makepkg -sri
 
 # uninstall pack-cli-bin
 sudo pacman -R pack-cli-bin
+```
+
+## Publishing
+
+> NOTES:
+> 
+> - If this is your first time attempting to publish an AUR package, please read the provided [guidelines](https://wiki.archlinux.org/index.php/AUR_submission_guidelines#Submitting_packages).
+> - `~/.ssh/cnb-aur` refers to a key maintained in LastPass
+
+
+#### 1. Downloading source
+
+```shell
+# remove all existing keys
+ssh-add -D
+
+# add aur key
+ssh-add ~/.ssh/cnb-aur
+
+# download pack-cli
+git clone ssh://aur@aur.archlinux.org/pack-cli.git
+
+# download pack-cli-bin
+git clone ssh://aur@aur.archlinux.org/pack-cli-bin.git
+```
+
+After making changes and [testing](#testing) them, publishing may be done by following these steps...
+
+#### 2. Publish
+
+From inside the working directory of the package you would like to update.
+
+```shell
+# regenerate .SRCINFO
+makepkg --printsrcinfo > .SRCINFO
+
+# stage changes
+git add PKGBUILD .SRCINFO
+
+# commit changes
+git commit -s
+
+# publish changes
+git push
 ```
