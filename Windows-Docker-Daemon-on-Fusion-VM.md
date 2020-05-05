@@ -1,8 +1,8 @@
 ## Purpose
-Allow a MacOS workstation to run a local Docker for Windows daemon in a VM that is accessible by setting `DOCKER_HOST`.
+Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware Fusion[¹](#1) Virtual Machine that is accessible by setting `DOCKER_HOST`.
 
 ## On Mac workstation
-1. Download and Install VMware Fusion[¹](#1)
+1. Download and Install VMware Fusion
     * Use the free preview of Nautilus if possible: http://bit.ly/getnautilus
       * Otherwise, if you have a Fusion license license: https://www.vmware.com/products/fusion/fusion-evaluation.html
          * Choose Fusion Pro during install
