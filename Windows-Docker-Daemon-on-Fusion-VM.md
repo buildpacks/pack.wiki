@@ -2,7 +2,7 @@
 Allow a MacOS workstation to run a local Docker for Windows daemon in a VM that is accessible by setting `DOCKER_HOST`.
 
 ## On Mac workstation
-1. Download and Install VMware Fusion
+1. Download and Install VMware Fusion[¹](#1)
     * Use the free preview of Nautilus if possible: http://bit.ly/getnautilus
       * Otherwise, if you have a Fusion license license: https://www.vmware.com/products/fusion/fusion-evaluation.html
          * Choose Fusion Pro during install
@@ -148,6 +148,6 @@ If you can connect to the Docker Daemon but can't connect to any published conta
 
 If you can't connect to your VM, your new Adapter (vmnet2) may be conflicting with your default adapter (vmnet8) IP address range. Your best option is to set your default network to a different IP range: https://spin.atomicobject.com/2017/04/03/vmware-fusion-custom-virtual-networks/
   
-
-
+## Footnotes
+<a name="1">¹</a> Fusion is used for it's VT-x (nested hypervisor) support, which is required to run Docker for Windows. There appears to be no open-source hypervisor for MacOS currently with this feature.
 
