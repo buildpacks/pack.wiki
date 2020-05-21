@@ -70,7 +70,7 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
       * Edit the JSON config in the text box
       * Add anywhere: `"exec-opts": ["isolation=process"],` 
-      * Note: this means you can only run `:1809` images on Windows 10 version 1809
+      * Note: this means you can only run `:1809` images on Windows 10 version 1809 for some images (`servercore` and `windows`)
       * Click Apply
 
 1. Open Administrator Powershell
