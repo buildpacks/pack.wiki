@@ -61,13 +61,18 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
 
 1. Optional: Enable Insecure registries for VM IP
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
-      * Add: `"192.168.2.0/24"` to `"insecure-registries":[],` 
+      * Edit the JSON config in the text box
+      * Add anywhere: `"192.168.2.0/24"` to `"insecure-registries":[],` 
       * This allows registry containers to be run and pushed to and from the Host
+      * Click Apply
 
 1. Optional: Set default container isolation to fastest
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
-      * Add: `"exec-opts": ["isolation=process"]` 
+      * Edit the JSON config in the text box
+      * Add anywhere: `"exec-opts": ["isolation=process"],` 
       * Note: this means you can only run `:1809` images on Windows 10 version 1809
+      * Click Apply
+
 1. Open Administrator Powershell
     * Right-click Windows Icon -> Windows Powershell (Admin)
 
