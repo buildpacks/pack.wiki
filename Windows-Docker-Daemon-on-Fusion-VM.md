@@ -78,7 +78,7 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
 1. Optional: Shutdown, Create Snapshot, Restart, Login
 1. In Admin Powershell, get IP address
     ```
-    "DOCKER_HOST=tcp://"+(Get-NetIPAddress -InterfaceAlias Ethernet0 -AddressFamily IPv4).IPAddress+":23750"
+    Get-NetIPAddress -InterfaceAlias Ethernet0 -AddressFamily IPv4
     ```
 
 ## On Mac workstation
