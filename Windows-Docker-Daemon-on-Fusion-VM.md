@@ -6,9 +6,8 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     * Use the free preview of Nautilus if possible: http://bit.ly/getnautilus
       * Otherwise, if you have a Fusion license license: https://www.vmware.com/products/fusion/fusion-evaluation.html
          * Choose Fusion Pro during install
-    * Accept/enable all "Accessibility" helpers (
+    * Accept/enable all "Accessibility" helpers
         * if missed, Preferences -> Security -> Click "Allow" for VMWare extension
-
 1. Create a new Fusion Network Interface
     * Open Fusion
     * VMWare Fusion Menu -> Preferences -> Network tab -> Unlock -> + (Add Network)
@@ -17,11 +16,9 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
         * Enable NAT: Allow virtual machines ... (using NAT)
         * Subnet IP: 192.168.2.0
         * Click Apply
- 
 1. Download Windows 10 ISO Image
     * https://www.microsoft.com/en-us/software-download/windows10ISO
     * English, 64-bit
-   
 1. Install Windows 10 VM
     * File -> New -> Pick Windows 10 iso
     * Choose a password
@@ -31,65 +28,50 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
         * Change Network Adapter to use your new network adapter (ex: vmnet2)
         * Change RAM to at least 8192: Customized Settings -> Processors...
         * Enabled nested virtualization: Customize Settings -> Processors... -> Advanced Options -> Enable hypervisor applications...
-   
 1. Start Windows 10 VM
-
 1. Optional: Shutdown, Create Snapshot, Restart, Login
 
 ## On Windows 10 VM
 1. Perform First-time VM setup
     * Log-off/Restart VM if prompted by dialogs
     * Install Updates (Start Menu -> Type "Updates" -> Check for Updates -> Install Now)
-
-1. Open this page on VM in Edge browser
-
 1. Download Docker for Windows
     * https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
-
 1. Install Docker for Windows
-    * Check "Use Windows Containers instead of Linux Containers..."
-    * Choose "Close and Logout" at the end
- 
+    * Check "Enable Hyper-V Windows Features..."
+    * Click "Close and Restart" at the end 
 1. Log in again after machine reboots
     * Wait for Docker to start
     * Note: some versions require an extra reboot to enable Hyper-V 
-
 1. Enable Docker Daemon TCP listening
     * Docker Tray Icon -> Menu -> Settings -> Expose daemon on tcp://localhost:2375...
     * Click Apply
     * Manually restart: Right-click docker tray icon -> Restart (to ensure setting applies restarts)
-
 1. Optional: Enable Insecure registries for VM IP
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
       * Edit the JSON config in the text box
       * Add anywhere: `"192.168.2.0/24"` to `"insecure-registries":[],` 
       * This allows registry containers to be run and pushed to and from the Host
       * Click Apply
-
 1. Optional: Set default container isolation to fastest
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
       * Edit the JSON config in the text box
       * Add anywhere: `"exec-opts": ["isolation=process"],` 
       * Note: this means you can only run `:1809` images on Windows 10 version 1809 for some images (`servercore` and `windows`)
       * Click Apply
-
 1. Open Administrator Powershell
     * Right-click Windows Icon -> Windows Powershell (Admin)
-
 1. In Admin Powershell, add public port forward port, pointing to local docker port
     ```
     netsh interface portproxy add v4tov4 listenport=23750 connectport=2375 connectaddress=127.0.0.1
     ```
    * Warning: this allows anyone with access to your `192.168.2.0/24` network to reach your VM's daemon
-
 1. In Admin Powershell, add firewall rule
     ```
     New-NetFirewallRule -DisplayName DockerPublic -LocalPort 23750 -Protocol TCP
     ```
    * Warning: this allows anyone with access to your `192.168.2.0/24` network to reach your VM's daemon
-
 1. Optional: Shutdown, Create Snapshot, Restart, Login
-
 1. In Admin Powershell, get IP address
     ```
     "DOCKER_HOST=tcp://"+(Get-NetIPAddress -InterfaceAlias Ethernet0 -AddressFamily IPv4).IPAddress+":23750"
@@ -97,12 +79,10 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
 
 ## On Mac workstation
 1. Open Terminal
-
 1. In Terminal, set DOCKER_HOST
     ```
     export DOCKER_HOST="tcp://<vm ip address>:23750"
     ```
-
 1. In Terminal, test Docker
       ```
       docker info
