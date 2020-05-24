@@ -44,21 +44,25 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     * Wait for Docker to start
     * Note: some versions require an extra reboot to enable Hyper-V 
 1. Enable Docker Daemon TCP listening
-    * Docker Tray Icon -> Menu -> Settings -> Expose daemon on tcp://localhost:2375...
-    * Click Apply
-    * Manually restart: Right-click docker tray icon -> Restart (to ensure setting applies restarts)
+    * Docker Tray Icon -> Menu -> Settings -> Check `Expose daemon on tcp://localhost:2375`
+    * Click `Apply & Restart`
 1. Optional: Enable Insecure registries for VM IP
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
-      * Edit the JSON config in the text box
-      * Add anywhere: `"192.168.2.0/24"` to `"insecure-registries":[],` 
-      * This allows registry containers to be run and pushed to and from the Host
-      * Click Apply
+    * Edit the JSON config in the text box
+    * Add `"192.168.2.0/24"` to `"insecure-registries"`, such as:
+      ```json
+      {
+          "insecure-registries":["192.168.2.0/24"]
+      }
+      ```
+    * This allows registry containers to be run and pushed to and from the Host
+    * Click `Apply & Restart`
 1. Optional: Set default container isolation to fastest
     * Docker Tray Icon -> Menu -> Settings -> Docker Engine
-      * Edit the JSON config in the text box
-      * Add anywhere: `"exec-opts": ["isolation=process"],` 
-      * Note: this means you can only run `:1809` images on Windows 10 version 1809 for some images (`servercore` and `windows`)
-      * Click Apply
+    * Edit the JSON config in the text box
+    * Add anywhere: `"exec-opts": ["isolation=process"],` 
+    * Note: this means you can only run `:1809` images on Windows 10 version 1809 for some images (`servercore` and `windows`)
+    * Click `Apply & Restart`
 1. Open Administrator Powershell
     * Right-click Windows Icon -> Windows Powershell (Admin)
 1. In Admin Powershell, add public port forward port, pointing to local docker port
