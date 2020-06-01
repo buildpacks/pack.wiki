@@ -34,7 +34,8 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
 ## On Windows 10 VM
 1. Perform First-time VM setup
     * Log-off/Restart VM if prompted by dialogs
-    * Install Updates (Start Menu -> Type "Updates" -> Check for Updates -> Install Now)
+    * Install Updates (Start Menu -> Type "Updates" -> Click "Check for Updates" -> Click "Install Now")
+    * Enable Developer Mode (Start Menu -> Type "Dev" -> Click "Developer Settings" -> Select "Developer mode")
 1. Download Docker for Windows
     * https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
 1. Install Docker for Windows
@@ -75,11 +76,11 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     New-NetFirewallRule -DisplayName DockerPublic -LocalPort 23750 -Protocol TCP
     ```
    * Warning: this allows anyone with access to your `192.168.2.0/24` network to reach your VM's daemon
-1. Optional: Shutdown, Create Snapshot, Restart, Login
 1. In Admin Powershell, get IP address
     ```
     Get-NetIPAddress -InterfaceAlias Ethernet0 -AddressFamily IPv4
     ```
+1. Optional: Shutdown, Create Snapshot, Restart, Login
 
 ## On Mac workstation
 1. Open Terminal
