@@ -13,10 +13,9 @@ Now inside the container run...
 ```shell
 # setup non-root user
 useradd -m archie
-passwd archie
 
 # add non-root user to sudoers
-pacman -Sy sudo
+pacman -Sy --noconfirm sudo
 echo 'archie ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 # switch to non-root user
@@ -25,25 +24,47 @@ su - archie
 
 ### Install packages
 
+##### Prerequisites
+
 ```shell
 # setup AUR packaging deps
-sudo pacman -Sy git base-devel libffi
+sudo pacman -Sy --noconfirm git base-devel libffi
+```
 
+##### pack-cli
+
+###### Install
+
+```shell
 # install pack-cli
 cd ~
 git clone https://aur.archlinux.org/pack-cli.git
 cd pack-cli
-makepkg -sri
+makepkg -sri --noconfirm
+```
 
+###### Uninstalled
+
+```shell
 # uninstall pack-cli
 sudo pacman -R pack-cli
+```
 
+##### pack-cli-bin
+
+###### Install
+
+```shell
 # install pack-cli-bin
 cd ~
 git clone https://aur.archlinux.org/pack-cli-bin.git
 cd pack-cli-bin
-makepkg -sri
+makepkg -sri --noconfirm
+```
 
+###### Uninstalled
+
+```shell
 # uninstall pack-cli-bin
 sudo pacman -R pack-cli-bin
 ```
