@@ -17,7 +17,7 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
         * Subnet IP: 192.168.2.0
         * Click Apply
 1. Download Windows 10 ISO Image
-    * https://www.microsoft.com/en-us/software-download/windows10ISO
+    * Windows 10 LTSC 2019
     * English, 64-bit
 1. Install Windows 10 VM
     * File -> New -> Pick Windows 10 iso
