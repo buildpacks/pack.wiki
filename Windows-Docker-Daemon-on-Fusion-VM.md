@@ -21,8 +21,8 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     * English, 64-bit
 1. Install Windows 10 VM
     * File -> New -> Pick Windows 10 iso
-    * Choose a password
-    * Choose: Windows 10 Pro
+    * During installation: 
+        * Choose: Windows 10 Enterprise
     * Customize Settings:
         * Save to default location
         * Change Network Adapter to use your new network adapter (ex: vmnet2)
