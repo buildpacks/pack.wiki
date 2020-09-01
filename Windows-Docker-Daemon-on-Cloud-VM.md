@@ -40,6 +40,10 @@ Install-Package -Force chocolatey
 Install-ChocolateySoftware
 Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
 
+# Reload PATH
+$env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
+$env:PATH=(Get-ItemProperty -Path "$env:HKLM_ENV" -Name PATH).Path
+
 # Configure Docker to listen on localhost and allow insecure registries
 $dockerConfig = @{}
 $dockerConfig.hosts = @("tcp://127.0.0.1:2375", "npipe://")
