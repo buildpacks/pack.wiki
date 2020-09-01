@@ -11,7 +11,7 @@
       --boot-disk-size=32GB \
       --boot-disk-type=pd-ssd
 
-    gcloud compute reset-windows-password docker-daemon-windows --user docker-userc
+    gcloud compute reset-windows-password docker-daemon-windows --user docker-user
     ```
 
 * Capture IP Address, Username and Password output from above in a secure place
