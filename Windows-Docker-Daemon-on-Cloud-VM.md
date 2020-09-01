@@ -38,7 +38,7 @@ ssh <username>@<ip_address> powershell
 # Install chocolately dependencies
 Install-Package -Force chocolatey
 Install-ChocolateySoftware
-Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
+Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
 
 # Configure Docker to listen on localhost and allow insecure registries
 $dockerConfig = @{}
