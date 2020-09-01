@@ -36,7 +36,7 @@ ssh <username>@<ip_address> powershell
 
 ```powershell
 # Install chocolately (https://chocolatey.org/install)
-Install-Package chocolatey
+Install-Package -Force chocolatey
 Install-ChocolateySoftware
 Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
 
