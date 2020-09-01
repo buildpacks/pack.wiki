@@ -1,0 +1,55 @@
+
+## GCP
+* Create a new instance 
+    ```bash
+    # Default Windows Server Core for Containers + SSD
+    gcloud compute instances create \
+      docker-daemon-windows \
+      --machine-type=e2-medium \
+      --image=windows-server-1809-dc-core-for-containers-v20200813 \
+      --image-project=windows-cloud \
+      --boot-disk-size=32GB \
+      --boot-disk-type=pd-ssd
+
+    gcloud compute reset-windows-password docker-daemon-windows --user docker-userc
+    ```
+
+* Capture IP Address, Username and Password output from above in a secure place
+
+## General instructions
+RDP into instance using IP Address, Username and Password from above and run the following:
+```powershell
+# start shutdown timer to minimize costs (example 8 hours)
+shutdown -s -t (8*60*60)
+
+# Install and configure ssh
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Get-Service sshd | Set-Service -StartupType Automatic
+Start-Service sshd
+```
+
+SSH into the instance using IP Address, Username and Password -- use powershell as shell
+```
+ssh <username>@<ip_address> powershell
+# Password: <password>
+```
+
+```powershell
+# Install chocolately (https://chocolatey.org/install)
+Install-Package chocolatey
+Install-ChocolateySoftware
+Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
+
+# Configure Docker
+$dockerConfig = @{}
+$dockerConfig.hosts = @("tcp://127.0.0.1:2375", "npipe://")
+$dockerConfig."insecure-registries" = @("0.0.0.0/0")
+ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
+Restart-Service docker
+
+# Disable automatic CRLF
+git config --global core.autocrlf false
+
+# Clone repo
+git clone https://github.com/my-fork/my-repo -b my-branch
+```
