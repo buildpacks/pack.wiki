@@ -30,7 +30,7 @@ Start-Service sshd
 
 SSH into the instance using IP Address, Username and Password -- use powershell as shell
 ```
-ssh <username>@<ip_address> powershell
+ssh -t <username>@<ip_address> powershell
 # Password: <password>
 ```
 
