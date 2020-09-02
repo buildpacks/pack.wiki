@@ -11,6 +11,7 @@ Create a new instance
 
 ```bash
 # Create VM with Windows Server Core for Containers + SSD
+# You will be prompted for your desired VM password
 gcloud compute instances create \
   docker-windows \
   --machine-type=e2-medium \
@@ -45,9 +46,9 @@ az vm create \
 
 # Add firewall port for SSH, append to existing rdp rule
 az network nsg rule update \
-  --name default-allow-rdp \
-  --destination-port-ranges 22 3389 \
+  --name rdp \
   --nsg-name docker-windowsNSG \
+  --destination-port-ranges 22 3389 \
   --resource-group docker-windows-vms
 ```
 
