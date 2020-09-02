@@ -7,23 +7,49 @@ This is not a full Docker Desktop installation and the VM has only a minimal GUI
 
 ## Create your VM
 ### Google Cloud Platform
-1. Create a new instance 
+Create a new instance 
 
-    ```bash
-    # Default Windows Server Core for Containers + SSD
-    gcloud compute instances create \
-      docker-daemon-windows \
-      --machine-type=e2-medium \
-      --image=windows-server-1809-dc-core-for-containers-v20200813 \
-      --image-project=windows-cloud \
-      --boot-disk-size=32GB \
-      --boot-disk-type=pd-ssd
+```bash
+# Create VM with Windows Server Core for Containers + SSD
+gcloud compute instances create \
+  docker-windows \
+  --machine-type=e2-medium \
+  --image=windows-server-1809-dc-core-for-containers-v20200813 \
+  --image-project=windows-cloud \
+  --boot-disk-size=32GB \
+  --boot-disk-type=pd-ssd
 
-    # Reset and print password (can be run again to securely retrieve password)
-    gcloud compute reset-windows-password docker-daemon-windows --user dockeruser
-    ```
+# Reset and print password (can be run again to securely retrieve password)
+gcloud compute reset-windows-password docker-windows --user dockeruser
+```
 
-    * RDP available with Chrome at https://console.cloud.google.com/compute/instances
+* RDP available with Chrome at https://console.cloud.google.com/compute/instances
+
+### Microsoft Azure
+Create a new instance
+
+```
+# Create resource group to contain VM, disks, networks, etc
+az group create \
+  --name docker-windows-vms \
+  --location eastus
+
+# Create VM with Windows Server Core for Containers + SSD
+az vm create \
+  --name docker-windows \
+  --admin-username dockeruser \
+  --image MicrosoftWindowsServer:WindowsServerSemiAnnual:Datacenter-Core-1809-with-Containers-smalldisk:1809.0.20190826 \
+  --nsg-rule RDP \
+  --storage-sku StandardSSD_LRS \
+  --resource-group docker-windows-vms
+
+# Add firewall port for SSH, append to existing rdp rule
+az network nsg rule update \
+  --name default-allow-rdp \
+  --destination-port-ranges 22 3389 \
+  --nsg-name docker-windowsNSG \
+  --resource-group docker-windows-vms
+```
 
 ## VM Setup instructions
 
