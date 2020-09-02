@@ -21,15 +21,14 @@
 1. RDP into instance using IP Address, Username and Password from above
     * RDP available with Chrome at https://console.cloud.google.com/compute/instances
 
-1. Run the following in RDP powershell window:
+1. Run the following in default RDP terminal window:
     ```powershell
-    # start shutdown timer to minimize costs (example 8 hours)
-    shutdown -s -t (8*60*60)
-    
-    # Install and configure ssh
-    Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
-    Get-Service sshd | Set-Service -StartupType Automatic
-    Start-Service sshd
+    powershell -Command "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd"
+    ```
+
+    * Recommended: set a shutdown timer to minimize cost (ex: 8 hours)
+    ```
+    powershell -Command "shutdown -s -t (8*60*60)"
     ```
 
 1. SSH into the instance using IP Address, Username and Password -- use powershell as shell
