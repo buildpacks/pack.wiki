@@ -11,7 +11,6 @@ Create a new instance
 
 ```bash
 # Create VM with Windows Server Core for Containers + SSD
-# You will be prompted for your desired VM password
 gcloud compute instances create \
   docker-windows \
   --machine-type=e2-medium \
@@ -36,6 +35,7 @@ az group create \
   --location eastus
 
 # Create VM with Windows Server Core for Containers + SSD
+# You will be prompted for your desired VM password
 az vm create \
   --name docker-windows \
   --admin-username dockeruser \
