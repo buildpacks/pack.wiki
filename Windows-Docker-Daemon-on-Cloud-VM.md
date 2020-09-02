@@ -51,6 +51,15 @@ $dockerConfig."insecure-registries" = @("0.0.0.0/0")
 ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
 Restart-Service docker
 
+# Add Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
+$IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+if (!(Resolve-DnsName host.docker.internal -ErrorAction Continue)) {
+  echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+}
+if (!(Resolve-DnsName gateway.docker.internal -ErrorAction Continue)) {
+  echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+}
+
 # Disable automatic CRLF
 git config --global core.autocrlf false
 
