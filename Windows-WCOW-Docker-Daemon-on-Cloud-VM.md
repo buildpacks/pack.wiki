@@ -30,8 +30,8 @@ Create a new instance
 ```
 # Create resource group to contain VM, disks, networks, etc
 az group create \
-  --name docker-windows-vms \
-  --location eastus
+  --location eastus \
+  --name docker-windows-vms
 
 # Create VM with Windows Server Core for Containers + SSD
 # You will be prompted for your desired VM password
@@ -41,6 +41,7 @@ az vm create \
   --image MicrosoftWindowsServer:WindowsServerSemiAnnual:Datacenter-Core-1809-with-Containers-smalldisk:1809.0.20190826 \
   --nsg-rule RDP \
   --storage-sku StandardSSD_LRS \
+  --size Standard_B2s \
   --resource-group docker-windows-vms
 
 # Add firewall port for SSH, append to existing rdp rule
