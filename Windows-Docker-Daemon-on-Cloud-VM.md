@@ -14,7 +14,7 @@
       --boot-disk-type=pd-ssd
 
     # Reset and print password (can be run again to securely retrieve password)
-    gcloud compute reset-windows-password docker-daemon-windows --user docker-user
+    gcloud compute reset-windows-password docker-daemon-windows --user dockeruser
     ```
 
     * RDP available with Chrome at https://console.cloud.google.com/compute/instances
@@ -40,7 +40,7 @@
 1. SSH into the instance using IP Address, Username and Password from create step
     
     ```
-    ssh -t <username>@<ip_address> powershell
+    ssh -t dockeruser@<ip_address> powershell
     # Password: <password>
     ```
 
