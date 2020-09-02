@@ -37,13 +37,15 @@
 
    You can disconnect RDP, everything else can be done over SSH
 
-1. SSH into the instance using IP Address, Username and Password -- use powershell as shell
+1. SSH into the instance using IP Address, Username and Password from create step
+    
     ```
     ssh -t <username>@<ip_address> powershell
     # Password: <password>
     ```
 
 1. Run in SSH powershell session:
+
     ```powershell
     # Install chocolately dependencies
     Install-Package -Force chocolatey
