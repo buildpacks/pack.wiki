@@ -1,6 +1,8 @@
 
-## GCP
+## Create your VM
+### Google Cloud Platform
 1. Create a new instance 
+
     ```bash
     # Default Windows Server Core for Containers + SSD
     gcloud compute instances create \
@@ -11,25 +13,29 @@
       --boot-disk-size=32GB \
       --boot-disk-type=pd-ssd
 
+    # Reset and print password (can be run again to securely retrieve password)
     gcloud compute reset-windows-password docker-daemon-windows --user docker-user
     ```
 
-1. Capture IP Address, Username and Password output from above in a secure place
-
-## General instructions
-
-1. RDP into instance using IP Address, Username and Password from above
     * RDP available with Chrome at https://console.cloud.google.com/compute/instances
 
+## VM Setup instructions
+
+1. RDP into instance using IP Address, Username and Password from create step
+
 1. Run the following in default RDP terminal window:
+
+    Recommended: set a shutdown timer to minimize cost (ex: 8 hours)
+    ```
+    powershell -Command "shutdown -s -t (8*60*60)"
+    ```
+
+    Install SSH
     ```powershell
     powershell -Command "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd"
     ```
 
-    * Recommended: set a shutdown timer to minimize cost (ex: 8 hours)
-    ```
-    powershell -Command "shutdown -s -t (8*60*60)"
-    ```
+   You may disconnect, everything else can be done over SSH
 
 1. SSH into the instance using IP Address, Username and Password -- use powershell as shell
     ```
@@ -41,6 +47,7 @@
     ```powershell
     # Install chocolately dependencies
     Install-Package -Force chocolatey
+    New-Item ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     Install-ChocolateySoftware
     Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
     
