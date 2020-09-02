@@ -49,13 +49,14 @@
     ```powershell
     # Install chocolately dependencies
     Install-Package -Force chocolatey
-    New-Item ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     Install-ChocolateySoftware
     Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
     
-    # Reload PATH
+    # Profile script to reload PATH on each SSH login
+    echo '
     $env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
     $env:PATH=(Get-ItemProperty -Path "$env:HKLM_ENV" -Name PATH).Path
+    ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
     # Configure Docker to listen on localhost and allow insecure registries
     $dockerConfig = @{}
