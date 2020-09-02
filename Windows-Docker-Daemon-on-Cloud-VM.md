@@ -21,7 +21,7 @@
 1. RDP into instance using IP Address, Username and Password from above
     * RDP available with Chrome at https://console.cloud.google.com/compute/instances
 
-1. Run the following:
+1. Run the following in RDP powershell window:
     ```powershell
     # start shutdown timer to minimize costs (example 8 hours)
     shutdown -s -t (8*60*60)
@@ -32,12 +32,13 @@
     Start-Service sshd
     ```
 
-SSH into the instance using IP Address, Username and Password -- use powershell as shell
+1. SSH into the instance using IP Address, Username and Password -- use powershell as shell
     ```
     ssh -t <username>@<ip_address> powershell
     # Password: <password>
     ```
 
+1. Run in SSH powershell session:
     ```powershell
     # Install chocolately dependencies
     Install-Package -Force chocolatey
@@ -69,4 +70,4 @@ SSH into the instance using IP Address, Username and Password -- use powershell 
     
     # Clone repo
     git clone https://github.com/my-fork/my-repo -b my-branch
-```
+    ```
