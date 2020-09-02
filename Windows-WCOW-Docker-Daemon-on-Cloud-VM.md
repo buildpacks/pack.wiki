@@ -1,7 +1,6 @@
-These instructions create a Windows WCOW VM based on the _Windows Server Core 1809_ machine image.  This is useful for debugging pack and other CNB tests.
+These instructions create a Windows WCOW VM based on the _Windows Server Core 1809_ machine image.  This is useful for debugging pack and other CNB tests, specifically for Windows WCOW scenarios.
 
-
-This is not a full Docker Desktop installation and the VM has only a minimal GUI. However, the Docker installed uses a containerd which is very close to a Windows Kubernetes node and the default GitHub actions runner.
+This is not a full Docker Desktop installation and the VM has only a minimal GUI and no LCOW option. However, the Docker installed uses a containerd which is very close to a Windows Kubernetes node and the default GitHub actions runner.
 
 **Total install time**: ~ 5 minutes
 
