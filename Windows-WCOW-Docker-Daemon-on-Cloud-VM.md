@@ -1,3 +1,9 @@
+These instructions create a Windows WCOW VM based on the _Windows Server Core 1809_ machine image.  This is useful for debugging pack and other CNB tests.
+
+
+This is not a full Docker Desktop installation and the VM has only a minimal GUI. However, the Docker installed uses a containerd which is very close to a Windows Kubernetes node and the default GitHub actions runner.
+
+**Total install time**: ~ 5 minutes
 
 ## Create your VM
 ### Google Cloud Platform
@@ -25,7 +31,7 @@
 
 1. Run the following in default RDP terminal window:
 
-    Recommended: set a shutdown timer to minimize cost (ex: 8 hours)
+    Recommended: set a shutdown timer to minimize cost (ex: 8 hours). One month of runtime is ~$100 USD.
     ```
     powershell -Command "shutdown -s -t (8*60*60)"
     ```
