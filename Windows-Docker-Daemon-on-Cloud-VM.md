@@ -1,6 +1,6 @@
 
 ## GCP
-* Create a new instance 
+1. Create a new instance 
     ```bash
     # Default Windows Server Core for Containers + SSD
     gcloud compute instances create \
@@ -14,55 +14,59 @@
     gcloud compute reset-windows-password docker-daemon-windows --user docker-user
     ```
 
-* Capture IP Address, Username and Password output from above in a secure place
+1. Capture IP Address, Username and Password output from above in a secure place
 
 ## General instructions
-RDP into instance using IP Address, Username and Password from above and run the following:
-```powershell
-# start shutdown timer to minimize costs (example 8 hours)
-shutdown -s -t (8*60*60)
 
-# Install and configure ssh
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
-Get-Service sshd | Set-Service -StartupType Automatic
-Start-Service sshd
-```
+1. RDP into instance using IP Address, Username and Password from above
+    * RDP available with Chrome at https://console.cloud.google.com/compute/instances
+
+1. Run the following:
+    ```powershell
+    # start shutdown timer to minimize costs (example 8 hours)
+    shutdown -s -t (8*60*60)
+    
+    # Install and configure ssh
+    Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+    Get-Service sshd | Set-Service -StartupType Automatic
+    Start-Service sshd
+    ```
 
 SSH into the instance using IP Address, Username and Password -- use powershell as shell
-```
-ssh -t <username>@<ip_address> powershell
-# Password: <password>
-```
+    ```
+    ssh -t <username>@<ip_address> powershell
+    # Password: <password>
+    ```
 
-```powershell
-# Install chocolately dependencies
-Install-Package -Force chocolatey
-Install-ChocolateySoftware
-Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
+    ```powershell
+    # Install chocolately dependencies
+    Install-Package -Force chocolatey
+    Install-ChocolateySoftware
+    Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
+    
+    # Reload PATH
+    $env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
+    $env:PATH=(Get-ItemProperty -Path "$env:HKLM_ENV" -Name PATH).Path
+    
+    # Configure Docker to listen on localhost and allow insecure registries
+    $dockerConfig = @{}
+    $dockerConfig.hosts = @("tcp://127.0.0.1:2375", "npipe://")
+    $dockerConfig."insecure-registries" = @("0.0.0.0/0")
+    ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
+    Restart-Service docker
 
-# Reload PATH
-$env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
-$env:PATH=(Get-ItemProperty -Path "$env:HKLM_ENV" -Name PATH).Path
+    # Add Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
+    $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+    if (!(Resolve-DnsName host.docker.internal -ErrorAction SilentlyContinue)) {
+      echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+    }
+    if (!(Resolve-DnsName gateway.docker.internal -ErrorAction SilentlyContinue)) {
+      echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+    }
 
-# Configure Docker to listen on localhost and allow insecure registries
-$dockerConfig = @{}
-$dockerConfig.hosts = @("tcp://127.0.0.1:2375", "npipe://")
-$dockerConfig."insecure-registries" = @("0.0.0.0/0")
-ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
-Restart-Service docker
-
-# Add Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
-$IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
-if (!(Resolve-DnsName host.docker.internal -ErrorAction Continue)) {
-  echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-}
-if (!(Resolve-DnsName gateway.docker.internal -ErrorAction Continue)) {
-  echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-}
-
-# Disable automatic CRLF
-git config --global core.autocrlf false
-
-# Clone repo
-git clone https://github.com/my-fork/my-repo -b my-branch
+    # Disable automatic CRLF
+    git config --global core.autocrlf false
+    
+    # Clone repo
+    git clone https://github.com/my-fork/my-repo -b my-branch
 ```
