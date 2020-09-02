@@ -54,8 +54,8 @@
     
     # Profile script to reload PATH on each SSH login
     echo '
-    $env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
-    $env:PATH=(Get-ItemProperty -Path "$env:HKLM_ENV" -Name PATH).Path
+    $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
+    $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
     ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
     # Configure Docker to listen on localhost and allow insecure registries
