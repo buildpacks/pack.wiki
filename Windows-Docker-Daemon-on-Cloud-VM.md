@@ -35,7 +35,7 @@
     powershell -Command "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd"
     ```
 
-   You may disconnect, everything else can be done over SSH
+   You can disconnect RDP, everything else can be done over SSH
 
 1. SSH into the instance using IP Address, Username and Password -- use powershell as shell
     ```
