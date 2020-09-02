@@ -51,7 +51,7 @@
     Install-Package -Force chocolatey
     New-Item ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     Install-ChocolateySoftware
-    Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils
+    Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
     
     # Reload PATH
     $env:HKLM_ENV="HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment"
