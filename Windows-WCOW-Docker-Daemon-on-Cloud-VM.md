@@ -90,16 +90,17 @@ az network nsg rule update \
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
     ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
-    
-    # Configure Docker to listen on localhost and allow insecure registries
+
+    # Lookup primary interface address    
+    $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+
+    # Configure Docker to allow local IP as insecure registry
     $dockerConfig = @{}
-    $dockerConfig.hosts = @("tcp://127.0.0.1:2375", "npipe://")
-    $dockerConfig."insecure-registries" = @("0.0.0.0/0")
+    $dockerConfig."insecure-registries" = @("${IPAddress}/32")
     ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
     Restart-Service docker
 
     # Add Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
-    $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
     if (!(Resolve-DnsName host.docker.internal -ErrorAction SilentlyContinue)) {
       echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
     }
