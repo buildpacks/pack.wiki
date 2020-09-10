@@ -108,9 +108,11 @@ az network nsg rule update \
       echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
     }
 
-    # Disable automatic CRLF
+    # Set Git defaults to POSIX
     git config --global core.autocrlf false
-    
+    git config --global core.eol lf
+    git config --global core.symlinks true
+
     # Clone repo
     git clone https://github.com/my-fork/my-repo -b my-branch
     ```
