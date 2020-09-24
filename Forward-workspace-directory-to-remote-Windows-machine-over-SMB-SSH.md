@@ -56,7 +56,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 * In the SSH Session, mount your port-forwarded SMB drive using your share-user credentials
   ```powershell
   New-SmbGlobalMapping `
-    -RemotePath \\localhost\workspace\myproject `
+    -RemotePath \\localhost\workspace\<your project folder> `
     -LocalPath p: `
     -Credential (New-Object -TypeName PSCredential -ArgumentList @((Read-Host "Username"),(Read-Host "Password" -AsSecureString)))
   
