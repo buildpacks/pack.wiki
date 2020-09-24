@@ -48,7 +48,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   Set-Service lanmanserver -StartupType disabled
 
   #Windows 10 only:
-Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\com.docker.service' -Name DependOnService -Value @()
+  Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\com.docker.service' -Name DependOnService -Value @()
   ```
 
 * Restart computer to apply service changes
