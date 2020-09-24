@@ -4,7 +4,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 
 ## Requirements
 * MacOS workstation
-* Windows machine where source needs to be executed/built/etc
+* Windows 10 or Server 2019 machine where source needs to be executed/built/etc
 * Network access between machine
     * LAN/VPN/WAN all are secure over SSH
 
