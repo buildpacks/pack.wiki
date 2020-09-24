@@ -1,0 +1,78 @@
+These instructions walk through securely exposing a local directory to a remote windows machine as a SMB shared drive over an SSH tunnel.
+
+It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine.
+
+## Requirements
+* MacOS workstation
+* Windows machine where source needs to be executed/built/etc
+* Network access between machine
+    * LAN/VPN/WAN all are secure over SSH
+
+## On Workstation
+* Create a new user for sharing
+  * System Preferences -> Sharing -> Users & Groups:
+    * Click on the 🔒 and authenticate
+    * Click `+` and in the modal:
+      * Change `New Account:` to `Sharing Only`
+      * Chose a meaningful `Account Name:` (e.g `share`)
+      * Use a secure but easy-to-type `Password:` as you'll be entering it regularly
+      * Click `Create User`
+
+* Create a SMB share for `~/workspace` directory 
+  * System Preferences -> Sharing -> File Sharing:
+    * Toggle `File Sharing` to `On`
+    * Click `+` and add `/Users/<your workstation user>/workspace`
+    * In `Shared Folders:`, click `workspace`
+    * In `Users:` list:
+       * Click `+` and add your share-user (if not already present)
+       * Change your share-user to `Read & Write`
+       * Change `Everyone` to `No Access`
+    * Click `Options...` and in the modal:
+       * Toggle `Share Files and folders using SMB` to `On` (if not already)
+       * Toggle your share-user to `On` (enter new share-user password to confirm)
+       * Click `Done`
+
+## On Windows Machine
+* Install and Activate OpenSSH Server
+  ```powershell
+  Get-WindowsCapability -Online | ? Name -like 'OpenSSH.Server*' | Add-WindowsCapability -Online
+  Set-Service -StartupType Automatic sshd
+  Start-Service sshd
+  ```
+    * NOTE: Only enable if your windows machine has secure credentials for your given network
+
+* Allow port-fowarded `localhost` SMB mappings
+  ```powershell
+  netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=445 connectaddress=127.0.0.1 connectport=50445
+  Stop-Service lanmanserver
+  Set-Service lanmanserver -StartupType disabled
+  ```
+
+* SSH to your Windows machine and remote port forward back to your workstation
+  ```bash
+  ssh <windows machine user>@<windows machine ip>  -R 50445:localhost:445
+  ```
+  
+* In the SSH Session, mount your port-forwarded SMB drive using your share-user credentials
+  ```powershell
+  New-SmbGlobalMapping `
+    -RemotePath \\localhost\workspace\myproject `
+    -LocalPath p: `
+    -Credential (New-Object -TypeName PSCredential -ArgumentList @((Read-Host "Username"),(Read-Host "Password" -AsSecureString)))
+  
+  # Username: <workstation hostname>\<share-user username>  ## Ex `laptop\share`
+  # Password: **************** 
+  
+  cd p:\
+  ```
+  * Note: Lookup workstation hostname with `hostname -s`
+    
+* Important notes:
+  * **The credentials are stored** on the windows machine for as long and the drive is mapped. If your SSH session ends, the drive will try to reconnect automatically using saved credentials when you reconnect again
+  * Remove drive mappings with `Get-SmbGlobalMapping | Remove-SmbGlobalMapping`
+  * Connections are bi-directional - the Windows VM can change anything in your workspace directory, including delete everything. Only mount the specific paths you need (i.e. `\\localhost\workspace\myproject`).
+  * Newly created files from the Windows machine will be owned by the share-user on your workstation. You may need to `sudo chown -R <workstation user> <files>` or `git clean/checkout` to fix ownership problems. 
+  
+* Leave SSH session running and run commands
+
+* Make changes on workstation or Windows machine and see them synced
