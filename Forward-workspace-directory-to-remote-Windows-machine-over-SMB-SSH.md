@@ -46,6 +46,9 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=445 connectaddress=127.0.0.1 connectport=50445
   Stop-Service lanmanserver -Force
   Set-Service lanmanserver -StartupType disabled
+
+  #Windows 10 only:
+Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\com.docker.service' -Name DependOnService -Value @()
   ```
 
 * Restart computer to apply service changes
