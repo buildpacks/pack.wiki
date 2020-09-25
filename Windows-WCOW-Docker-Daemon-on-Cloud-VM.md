@@ -126,3 +126,14 @@ az network nsg rule update \
     # Clone repo
     git clone https://github.com/my-fork/my-repo -b my-branch
     ```
+
+1. Optional, add your ssh public key
+```powershell
+$sshPubKey="ssh-rsa AAAA..."
+
+echo $sshPubKey | out-file -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
+
+$acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
+$acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
+$acl | Set-Acl 
+```
