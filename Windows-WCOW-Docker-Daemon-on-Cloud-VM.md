@@ -87,6 +87,9 @@ az network nsg rule update \
 1. Run in SSH powershell session:
 
     ```powershell
+    # all content below can be copy-pasted in bulk
+    powershell
+
     # Allow scripts to be run
     Set-ExecutionPolicy -ExecutionPolicy Unrestricted
 
