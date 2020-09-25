@@ -60,7 +60,7 @@ az network nsg rule update \
 
     Recommended: set a shutdown timer to minimize cost (ex: 8 hours). One month of runtime is ~$100 USD.
     ```
-    powershell -Command "shutdown -s -t (8*60*60)"
+    powershell -Command "shutdown -s -t (8*60*60) -c 'minimize cost'"
     ```
 
     Install SSH
