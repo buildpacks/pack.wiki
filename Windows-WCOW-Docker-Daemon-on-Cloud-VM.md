@@ -132,18 +132,20 @@ az network nsg rule update \
     git config --global core.autocrlf false
     git config --global core.eol lf
     git config --global core.symlinks true
-
-    # Clone repo
-    git clone https://github.com/my-fork/my-repo -b my-branch
     ```
 
 1. Optional, add your ssh public key
-```powershell
-$sshPubKey="ssh-rsa AAAA..."
+    ```powershell
+    $sshPubKey="ssh-rsa AAAA..."
 
-echo $sshPubKey | out-file -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
+    echo $sshPubKey | out-file -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
 
-$acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
-$acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
-$acl | Set-Acl 
-```
+    $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
+    $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
+    $acl | Set-Acl 
+    ```
+
+1. Clone your repo/run your commands
+    ```powershell
+    git clone https://github.com/my-fork/my-repo -b my-branch
+    ```
