@@ -100,9 +100,7 @@ Use this setup for very slow connections. It requires repeated steps every time 
 ### On Windows machine
 * Clone your repo/branch to initialize
    ```powershell
-   git clone --branch <branch> github.com/buildpacks/pack c:\Users\<windows user>\workspace\pack
-   cd c:\Users\<windows user>\workspace\pack
-   git config receive.denyCurrentBranch warn
+   git clone --branch <branch> --config receive.denyCurrentBranch=warn https://github.com/buildpacks/pack c:\Users\<windows user>\workspace\pack
    ```
 
 ### On Workstation
@@ -110,13 +108,12 @@ Use this setup for very slow connections. It requires repeated steps every time 
    ```powershell
    git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
 
-   # Push using explicit path
    git push win
    ```
 
-### On Windows machine
-* Git checkout to update
-   ```powershell
-   git reset --hard HEAD
+* For every change, make a WIP commit. This automatically updates the current branch on the remote so you are ready to build/run 
    ```
+   git commit --all --message "WIP"  
 
+   git push win
+   ```
