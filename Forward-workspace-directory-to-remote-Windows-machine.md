@@ -117,4 +117,6 @@ Use this setup for very slow connections. It requires repeated steps every time 
 ### On Windows machine
 * Git checkout to update
    ```powershell
+   git reset --hard HEAD
+   ```
 
