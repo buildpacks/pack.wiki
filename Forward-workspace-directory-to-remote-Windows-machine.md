@@ -114,15 +114,4 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 
 
 ### Tips
-* If throughput it too slow, you may be able to increase caching for Windows clients ([source](https://docs.microsoft.com/en-us/windows-server/administration/performance-tuning/role/file-server/#general-tuning-parameters-for-clients)). 
-
-```powershell
-Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters RequireSecuritySignature -Value 0
-Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters DisableBandwidthThrottling -Value 1
-Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters FileInfoCacheEntriesMax -Value 32768
-Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters DirectoryCacheEntriesMax -Value 4096
-Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters FileNotFoundCacheEntriesMax -Value 32768
-Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters MaxCmds -Value 32768
-```
-
-* Additional VPNs can have a very big negative impact on performance. 
+* SSH+SMB over a VPN causes very poor performance. 
