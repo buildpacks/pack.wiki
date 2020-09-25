@@ -68,7 +68,7 @@ az network nsg rule update \
     Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd
     ```
 
-    * Optional: add your ssh public key to avoid typing password. This command will prompt for your pubkey which you can paste.
+    * Optional: add your ssh public key to avoid typing password. This command will prompt for your pubkey which you paste.
     ```powershell
     Read-Host "waiting for pubkey" | Out-File -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys ; $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys ; $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)") ; $acl | Set-Acl 
     ```
