@@ -59,8 +59,9 @@ az network nsg rule update \
 1. Run the following in RDP terminal window:
 
     ```powershell
-    # Note: on GCP RDP, copy-paste one line at a time due to buggy client behavior
     powershell
+
+    # Note: on GCP RDP, copy-paste one line at a time due to buggy client behavior
    
     # Set shutdown timer to save cost - VMs are about $100USD per month
     shutdown -s -t (8*60*60) -c "minimize cost"
@@ -87,8 +88,9 @@ az network nsg rule update \
 1. Run in SSH powershell session:
 
     ```powershell
-    # all content below can be copy-pasted in bulk
     powershell
+
+    # Content below can be copy-pasted in bulk
 
     # Allow scripts to be run
     Set-ExecutionPolicy -ExecutionPolicy Unrestricted
