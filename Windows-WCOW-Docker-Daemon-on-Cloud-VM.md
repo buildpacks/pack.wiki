@@ -88,6 +88,9 @@ az network nsg rule update \
     # Install richgo (go not on PATH yet)
     c:\go\bin\go get -u github.com/kyoh86/richgo
 
+    # Set default SSH shell to powershell
+    Set-ItemProperty HKLM:\SOFTWARE\OpenSSH\ DefaultShell -Value C:\Windows\system32\WindowsPowerShell\v1.0\powershell.exe
+
     # Profile script to reload PATH on each SSH login
     echo '
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
