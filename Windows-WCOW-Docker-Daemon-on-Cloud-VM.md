@@ -61,6 +61,7 @@ az network nsg rule update \
   * Recommended: set a shutdown timer to minimize cost (ex: 8 hours). One month of runtime is ~$100 USD.
     ```powershell
     powershell
+
     shutdown -s -t (8*60*60) -c "minimize cost"
 
     Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd
@@ -68,11 +69,7 @@ az network nsg rule update \
 
   * Optional: add your ssh public key
     ```powershell
-    "ssh-rsa AAAA..." | Out-File -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
-
-    $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
-    $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
-    $acl | Set-Acl 
+    "ssh-rsa AAAA..." | Out-File -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys ; $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys ; $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)") ; $acl | Set-Acl 
     ```
 
 
