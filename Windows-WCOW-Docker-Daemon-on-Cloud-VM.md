@@ -60,8 +60,6 @@ az network nsg rule update \
 
     ```powershell
     powershell
-
-    # Note: on GCP RDP, copy-paste one line at a time due to buggy client behavior
    
     # Set shutdown timer to save cost - VMs are about $100USD per month
     schtasks /create /st (Get-Date).AddHours(8).ToString("HH:mm") /sc daily /tr "shutdown -s" /tn "minimize cost"
