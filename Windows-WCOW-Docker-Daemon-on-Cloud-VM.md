@@ -12,7 +12,7 @@ Create a new instance
 # Create VM with Windows Server Core for Containers + SSD
 gcloud compute instances create \
   docker-windows \
-  --machine-type=e2-medium \
+  --machine-type=e2-custom-2-4096 \
   --image=windows-server-1809-dc-core-for-containers-v20200813 \
   --image-project=windows-cloud \
   --boot-disk-size=32GB \
