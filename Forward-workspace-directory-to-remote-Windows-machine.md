@@ -1,14 +1,16 @@
+## Requirements
+* MacOS workstation
+* Windows 10 or Server 2019 machine where source needs to be executed/built/etc
+  * Setup machine according to [these steps](https://github.com/buildpacks/pack/wiki/Windows-WCOW-Docker-Daemon-on-Cloud-VM#vm-setup-instructions)
+* Network access between machine
+  * LAN/VPN/WAN all are secure over SSH
+
+## Option 1: SMB over SSH
 These instructions walk through securely exposing a local directory to a remote windows machine as a SMB shared drive over an SSH tunnel.
 
 It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine.
 
-## Requirements
-* MacOS workstation
-* Windows 10 or Server 2019 machine where source needs to be executed/built/etc
-* Network access between machine
-    * LAN/VPN/WAN all are secure over SSH
-
-## On Workstation
+### On Workstation
 * Create a new user for sharing
   * System Preferences -> Sharing -> Users & Groups:
     * Click on the 🔒 and authenticate
@@ -32,15 +34,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
        * Toggle your share-user to `On` (enter new share-user password to confirm)
        * Click `Done`
 
-## On Windows Machine
-* Install and Activate OpenSSH Server
-  ```powershell
-  Get-WindowsCapability -Online | ? Name -like 'OpenSSH.Server*' | Add-WindowsCapability -Online
-  Set-Service -StartupType Automatic sshd
-  Start-Service sshd
-  ```
-    * NOTE: Only enable if your windows machine has secure credentials for your given network
-
+### On Windows Machine
 * Allow port-fowarded `localhost` SMB mappings
   ```powershell
   netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=445 connectaddress=127.0.0.1 connectport=50445
@@ -87,7 +81,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 
 
 ## Tips
-* If throughput it too slow, you can increase caching values for Windows clients ([source](https://docs.microsoft.com/en-us/windows-server/administration/performance-tuning/role/file-server/#general-tuning-parameters-for-clients)). 
+* If throughput it too slow, you may be able to increase caching for Windows clients ([source](https://docs.microsoft.com/en-us/windows-server/administration/performance-tuning/role/file-server/#general-tuning-parameters-for-clients)). 
 
 ```powershell
 Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters RequireSecuritySignature -Value 0
@@ -97,3 +91,30 @@ Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Param
 Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters FileNotFoundCacheEntriesMax -Value 32768
 Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters MaxCmds -Value 32768
 ```
+
+## Option 1: Git push to Windows machine as remote
+These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm.
+
+Use this setup for very slow connections. It requires repeated steps every time you want to sync, but makes building/running much faster
+
+### On Windows machine
+* Clone your repo/branch to initialize
+   ```powershell
+   git clone --branch <branch> github.com/buildpacks/pack c:\Users\<windows user>\workspace\pack
+   cd c:\Users\<windows user>\workspace\pack
+   git config receive.denyCurrentBranch warn
+   ```
+
+### On Workstation
+* Add a git remote and push
+   ```powershell
+   git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
+
+   # Push using explicit path
+   git push win
+   ```
+
+### On Windows machine
+* Git checkout to update
+   ```powershell
+
