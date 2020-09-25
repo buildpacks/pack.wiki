@@ -85,11 +85,18 @@ az network nsg rule update \
     Install-ChocolateySoftware
     Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
     
+    # Install richgo (go not on PATH yet)
+    c:\go\bin\go get -u github.com/kyoh86/richgo
+
     # Profile script to reload PATH on each SSH login
     echo '
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
+    Set-Alias -Name go -Value richgo
     ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+
+    # Reload path for newly installed commands
+    . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
