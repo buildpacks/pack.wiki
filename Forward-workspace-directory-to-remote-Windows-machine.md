@@ -6,9 +6,9 @@
   * LAN/VPN/WAN all are secure over SSH
 
 ## Option 1: Git push to Windows machine as remote
-These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm.
+These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm so you can repeatedly push changes.
 
-Use this setup for very slow connections. It requires repeated steps every time you want to sync, but makes building/running much faster
+This setup is simple and good for slow connections. It requires repeated steps every time you want to sync but makes building/running commands as fast as possible.
 
 ### On Windows machine
 * Clone your repo/branch to initialize
@@ -17,7 +17,7 @@ Use this setup for very slow connections. It requires repeated steps every time 
    ```
 
 ### On Workstation
-* Add a git remote and push
+* First time, add a git remote and push
    ```powershell
    git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
 
