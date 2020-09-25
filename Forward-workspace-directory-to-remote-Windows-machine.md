@@ -5,7 +5,33 @@
 * Network access between machine
   * LAN/VPN/WAN all are secure over SSH
 
-## Option 1: SMB over SSH
+## Option 1: Git push to Windows machine as remote
+These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm.
+
+Use this setup for very slow connections. It requires repeated steps every time you want to sync, but makes building/running much faster
+
+### On Windows machine
+* Clone your repo/branch to initialize
+   ```powershell
+   git clone --branch <branch> --config receive.denyCurrentBranch=warn https://github.com/buildpacks/pack c:\Users\<windows user>\workspace\pack
+   ```
+
+### On Workstation
+* Add a git remote and push
+   ```powershell
+   git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
+
+   git push win
+   ```
+
+* For every change, make a WIP commit. This automatically updates the current branch on the remote so you are ready to build/run 
+   ```
+   git commit --all --message "WIP"  
+
+   git push win
+   ```
+
+## Option 2: SMB over SSH
 These instructions walk through securely exposing a local directory to a remote windows machine as a SMB shared drive over an SSH tunnel.
 
 It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine.
@@ -80,7 +106,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 * Make changes on workstation or Windows machine and see them synced
 
 
-## Tips
+### Tips
 * If throughput it too slow, you may be able to increase caching for Windows clients ([source](https://docs.microsoft.com/en-us/windows-server/administration/performance-tuning/role/file-server/#general-tuning-parameters-for-clients)). 
 
 ```powershell
@@ -92,28 +118,3 @@ Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Param
 Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters MaxCmds -Value 32768
 ```
 
-## Option 1: Git push to Windows machine as remote
-These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm.
-
-Use this setup for very slow connections. It requires repeated steps every time you want to sync, but makes building/running much faster
-
-### On Windows machine
-* Clone your repo/branch to initialize
-   ```powershell
-   git clone --branch <branch> --config receive.denyCurrentBranch=warn https://github.com/buildpacks/pack c:\Users\<windows user>\workspace\pack
-   ```
-
-### On Workstation
-* Add a git remote and push
-   ```powershell
-   git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
-
-   git push win
-   ```
-
-* For every change, make a WIP commit. This automatically updates the current branch on the remote so you are ready to build/run 
-   ```
-   git commit --all --message "WIP"  
-
-   git push win
-   ```
