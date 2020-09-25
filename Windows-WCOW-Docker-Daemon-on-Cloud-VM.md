@@ -83,6 +83,9 @@ az network nsg rule update \
     # Allow scripts to be run
     Set-ExecutionPolicy -ExecutionPolicy Unrestricted
 
+    # Set timezone to UTC
+    Set-Timezone -Id UTC
+
     # Install chocolately dependencies
     Install-Package -Force chocolatey
     Install-ChocolateySoftware
