@@ -125,3 +125,4 @@ Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Param
 Set-ItemProperty HKLM:\System\CurrentControlSet\Services\LanmanWorkstation\Parameters MaxCmds -Value 32768
 ```
 
+* Additional VPNs can have a very big negative impact on performance. 
