@@ -80,6 +80,9 @@ az network nsg rule update \
 1. Run in SSH powershell session:
 
     ```powershell
+    # Allow scripts to be run
+    Set-ExecutionPolicy -ExecutionPolicy Unrestricted
+
     # Install chocolately dependencies
     Install-Package -Force chocolatey
     Install-ChocolateySoftware
