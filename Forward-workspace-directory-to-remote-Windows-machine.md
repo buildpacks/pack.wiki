@@ -31,6 +31,13 @@ This setup is simple and good for slow connections. It requires repeated steps e
    git push win
    ```
 
+### On Windows machine
+* Reset your branch to latest pushed commits
+   ```
+   git reset --hard HEAD  
+   ```
+
+
 ## Option 2: SMB over SSH
 These instructions walk through securely exposing a local directory to a remote windows machine as a SMB shared drive over an SSH tunnel.
 
