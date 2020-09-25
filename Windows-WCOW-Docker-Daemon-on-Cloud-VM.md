@@ -58,15 +58,23 @@ az network nsg rule update \
 
 1. Run the following in default RDP terminal window:
 
-    Recommended: set a shutdown timer to minimize cost (ex: 8 hours). One month of runtime is ~$100 USD.
-    ```
-    powershell -Command "shutdown -s -t (8*60*60) -c 'minimize cost'"
+  * Recommended: set a shutdown timer to minimize cost (ex: 8 hours). One month of runtime is ~$100 USD.
+    ```powershell
+    powershell
+    shutdown -s -t (8*60*60) -c "minimize cost"
+
+    Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd
     ```
 
-    Install SSH
+  * Optional: add your ssh public key
     ```powershell
-    powershell -Command "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd"
+    "ssh-rsa AAAA..." | Out-File -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
+
+    $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
+    $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
+    $acl | Set-Acl 
     ```
+
 
    You can disconnect RDP, everything else can be done over SSH
 
@@ -132,17 +140,6 @@ az network nsg rule update \
     git config --global core.autocrlf false
     git config --global core.eol lf
     git config --global core.symlinks true
-    ```
-
-1. Optional, add your ssh public key
-    ```powershell
-    $sshPubKey="ssh-rsa AAAA..."
-
-    echo $sshPubKey | out-file -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys
-
-    $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys
-    $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)")
-    $acl | Set-Acl 
     ```
 
 1. Clone your repo/run your commands
