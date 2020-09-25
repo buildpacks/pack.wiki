@@ -70,7 +70,7 @@ az network nsg rule update \
     Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd
     ```
 
-  * Optional: add your ssh public key to avoid typing password
+    * Optional: add your ssh public key to avoid typing password
     ```powershell
     "ssh-rsa AAAA..." | Out-File -Encoding ascii -Append C:\ProgramData\ssh\administrators_authorized_keys ; $acl = Get-Acl C:\ProgramData\ssh\administrators_authorized_keys ; $acl.SetSecurityDescriptorSddlForm("O:BAG:BAD:PAI(A;;FA;;;SY)(A;;FA;;;BA)") ; $acl | Set-Acl 
     ```
