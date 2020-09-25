@@ -64,7 +64,7 @@ az network nsg rule update \
     # Note: on GCP RDP, copy-paste one line at a time due to buggy client behavior
    
     # Set shutdown timer to save cost - VMs are about $100USD per month
-    shutdown -s -t (8*60*60) -c "minimize cost"
+    schtasks /create /st (Get-Date).AddHours(8).ToString("HH:mm") /sc daily /tr "shutdown -s" /tn "minimize cost"
 
     # Install SSH
     Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0 ; Get-Service sshd | Set-Service -StartupType Automatic ; Start-Service sshd
