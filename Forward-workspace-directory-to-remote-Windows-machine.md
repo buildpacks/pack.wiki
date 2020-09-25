@@ -24,7 +24,7 @@ Use this setup for very slow connections. It requires repeated steps every time 
    git push win
    ```
 
-* For every change, make a WIP commit. This automatically updates the current branch on the remote so you are ready to build/run 
+* For every change, make a WIP commit and push. This automatically updates the current branch on the remote so you are ready to build/run 
    ```
    git commit --all --message "WIP"  
 
