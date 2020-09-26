@@ -100,10 +100,11 @@ az network nsg rule update \
     Set-ItemProperty HKLM:\SOFTWARE\OpenSSH\ DefaultShell -Value C:\Windows\system32\WindowsPowerShell\v1.0\powershell.exe
 
     # Profile script to reload PATH on each SSH login
+    mkdir $env:USERPROFILE\Documents\WindowsPowerShell
     echo '
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
-    ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+    ' | Out-File $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Reload path for newly installed commands
     . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
@@ -122,7 +123,7 @@ az network nsg rule update \
     echo '
     Set-Alias go -Value richgo
     $env:GOCMD="richgo"
-    ' | Out-File -Append ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+    ' | Out-File -Append $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
