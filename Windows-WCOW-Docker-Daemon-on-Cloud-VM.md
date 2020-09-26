@@ -103,7 +103,6 @@ az network nsg rule update \
     echo '
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
-    Set-Alias -Name go -Value richgo
     ' | Out-File ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Reload path for newly installed commands
@@ -120,6 +119,10 @@ az network nsg rule update \
 
     # Install richgo
     go get -u github.com/kyoh86/richgo
+    echo '
+    Set-Alias go -Value richgo
+    $env:GOCMD="richgo"
+    ' | Out-File -Append ~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
