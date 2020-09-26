@@ -117,6 +117,8 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   * Be sure `-R50445:localhost:445` is on the `ssh` command line.
   * Run `netstat -abn | findstr ":445"` on Windows machine. You should see a single entry for `127.0.0.1:445`.
   * Run `ssh` with `-v` during `New-SmbGlobalMapping` command. You should see a ssh debug message during the attempted connection. 
+* Error: `New-SmbGlobalMapping : The semaphore timeout period has expired.`
+  * Disconnect and reconnect ssh
 * SSH+SMB over a VPN causes very poor performance. 
 
 
