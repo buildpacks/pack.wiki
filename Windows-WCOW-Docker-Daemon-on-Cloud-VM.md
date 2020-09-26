@@ -96,20 +96,8 @@ az network nsg rule update \
     # Set timezone to UTC
     Set-Timezone -Id UTC
 
-    # Install chocolately dependencies
-    Install-Package -Force chocolatey
-    Install-ChocolateySoftware
-    Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
-    
-    # Install richgo (go not on PATH yet)
-    c:\go\bin\go get -u github.com/kyoh86/richgo
-
     # Set default SSH shell to powershell
     Set-ItemProperty HKLM:\SOFTWARE\OpenSSH\ DefaultShell -Value C:\Windows\system32\WindowsPowerShell\v1.0\powershell.exe
-
-    # Add git-* commands to PATH
-    $currentPath = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
-    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH -Value "$currentPath;c:\Program Files\git\mingw64\bin\"
 
     # Profile script to reload PATH on each SSH login
     echo '
@@ -121,6 +109,18 @@ az network nsg rule update \
     # Reload path for newly installed commands
     . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
+    # Install chocolately dependencies
+    Install-Package -Force chocolatey
+    Install-ChocolateySoftware
+    Install-ChocolateyPackage -Confirm:$false -Name git,golang,make,gnuwin32-coreutils.portable
+
+    # Add git-* commands to PATH
+    $currentPath = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
+    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH -Value "$currentPath;c:\Program Files\git\mingw64\bin\"
+
+    # Install richgo
+    go get -u github.com/kyoh86/richgo
+    
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
