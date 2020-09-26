@@ -112,6 +112,11 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
 
 * Make changes on workstation or Windows machine and see them synced
 
-
-### Tips
+### Troubleshooting:
+* Error: `New-SmbGlobalMapping : The specified network name is no longer available.`
+  * Be sure `-R50445:localhost:445` is on the `ssh` command line.
+  * Run `netstat -abn | findstr ":445"` on Windows machine. You should see a single entry for `127.0.0.1:445`.
+  * Run `ssh` with `-v` during `New-SmbGlobalMapping` command. You should see a ssh debug message during the attempted connection. 
 * SSH+SMB over a VPN causes very poor performance. 
+
+
