@@ -69,7 +69,7 @@ These instructions walk through securely exposing a local directory to a remote 
 It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine. The setup is more complex and works best over fast internet connections.
 
 ### On Workstation
-First, create a new dedicated user for sharing your files. This user should have a secure but easy to type password as you'll need to enter it each time you map your folders. This account will have minimal privileges to access only the files you need to share.
+First, create a new dedicated user for sharing your files. This user should have a secure but easy-to-type password as you'll need to enter a few times. This account will have minimal privileges to access only the files you intend to share.
 
 * Create a new user for sharing
   * System Preferences -> Sharing -> Users & Groups:
