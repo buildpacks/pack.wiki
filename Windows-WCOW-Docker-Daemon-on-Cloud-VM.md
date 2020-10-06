@@ -82,8 +82,9 @@ az network nsg rule update \
     ssh -t dockeruser@<ip_address> powershell
     # Password: <password>
     ```
+   * Note: this must be an administrator account (which is the default for the Google/Azure account created in [Create your VM](#create-your-vm))
 
-1. Run in SSH powershell session:
+1. Run in the administrator SSH powershell session:
 
     ```powershell
     powershell
