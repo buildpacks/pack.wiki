@@ -94,6 +94,8 @@ First, create a new dedicated user for sharing your files. This user should have
        * Click `Done`
 
 ### On Windows Machine
+This enables the Windows VM to "map" your workstation's shared folder as a Windows drive (i.e. `w:\`)
+
 * Allow port-fowarded `localhost` SMB mappings
   ```powershell
   netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=445 connectaddress=127.0.0.1 connectport=50445
