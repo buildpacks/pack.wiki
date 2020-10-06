@@ -128,7 +128,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   * Note: Your Username must be prefixed with your workstation hostname (lookup with: `hostname -s`)
     
 * Important notes:
-  * **The credentials are stored on the windows machine** for as long and the drive is mapped. If your SSH session ends, the drive will try to reconnect automatically using saved credentials when you reconnect again
+  * **Your workstations SMB credentials are stored on the windows machine** for as long and the drive is mapped. If your SSH session ends, the drive will try to reconnect automatically using saved credentials when you reconnect again
   * Remove drive mappings with `Get-SmbGlobalMapping | Remove-SmbGlobalMapping`
   * Connections are bi-directional - the Windows VM can change anything in your workspace directory, including delete everything. Adjust folder permissions or mount specific sub-directories if possible.
   * Newly created files from the Windows machine will be owned by the share-user on your workstation. You may need to `sudo chown -R <workstation user> <files>` or `git clean/checkout` to fix ownership problems. 
