@@ -153,9 +153,9 @@ az network nsg rule update \
     ```
 
 ### Next steps
-1. Clone your repo/run your commands
+* Clone your repo/run your commands
     ```powershell
     git clone https://github.com/my-fork/my-repo -b my-branch
     ```
 Or
-1. Share files directly from your workstation ([instructions](https://github.com/buildpacks/pack/wiki/Forward-workspace-directory-to-remote-Windows-machine))
+* Share files directly from your workstation ([instructions](https://github.com/buildpacks/pack/wiki/Forward-workspace-directory-to-remote-Windows-machine))
