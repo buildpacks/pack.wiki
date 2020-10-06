@@ -146,6 +146,5 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   * Run `ssh` with `-v` during `New-SmbGlobalMapping` command. You should see a ssh debug message during the attempted connection. 
 * Error: `New-SmbGlobalMapping : The semaphore timeout period has expired.`
   * Disconnect and reconnect ssh
-* SSH+SMB over a VPN causes very poor performance. 
-
+* SSH+SMB over an additional VPN causes very poor performance. This appears [unavoidable](https://www.equinux.com/us/faq/1617/2/Why-is-file-access-so-much-slower-over-VPN).
 
