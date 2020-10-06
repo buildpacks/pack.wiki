@@ -6,7 +6,22 @@
   * LAN/VPN/WAN all are secure over SSH
 
 ## Option 1: Git push to Windows machine as remote
-These instructions walk through setting up a local git remote pointing to a repo clone on your remote vm so you can repeatedly push changes.
+These goal of this option is to allow this workflow:
+
+* Workstation
+  ```bash
+  # <edit code>
+  git commit --all --message "Work in progress"
+  git push windowsdevbox
+  ```
+
+* Windows machine
+  ```powershell
+  git reset --hard HEAD
+  make  # <or other command>
+  ```
+
+This walks you through setting up a local git remote pointing to a repo clone on your remote vm so you can repeatedly push changes.
 
 This setup is simple and good for slow connections. It requires repeated steps every time you want to sync but makes building/running commands as fast as possible.
 
@@ -19,16 +34,16 @@ This setup is simple and good for slow connections. It requires repeated steps e
 ### On Workstation
 * First time, add a git remote and push
    ```powershell
-   git remote add win <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
+   git remote add windowsdevbox <windows user>@35.236.212.142:c:\\Users\\<windows user>\\workspace\\pack
 
-   git push win
+   git push windowsdevbox
    ```
 
 * For every change, make a WIP commit and push. This automatically updates the current branch on the remote so you are ready to build/run 
    ```
    git commit --all --message "WIP"  
 
-   git push win
+   git push windowsdevbox
    ```
 
 ### On Windows machine
@@ -39,9 +54,21 @@ This setup is simple and good for slow connections. It requires repeated steps e
 
 
 ## Option 2: SMB over SSH
+These goal of this option is to allow this workflow:
+
+* Workstation
+  ```bash
+  # <edit code>
+  ```
+
+* Windows machine
+  ```powershell
+  make  # <or other command>
+  ```
+
 These instructions walk through securely exposing a local directory to a remote windows machine as a SMB shared drive over an SSH tunnel.
 
-It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine.
+It works by running the built-in MacOS SMB server to share your directory, SSHing into the remote machine, port-forwarding connections between the local and remote machines, then creating a normal SMB Mapping on the remote Windows machine. The setup is more complex and works best over fast internet connections.
 
 ### On Workstation
 * Create a new user for sharing
