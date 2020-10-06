@@ -125,7 +125,7 @@ It works by running the built-in MacOS SMB server to share your directory, SSHin
   
   cd w:\
   ```
-  * Note: Lookup workstation hostname with `hostname -s`
+  * Note: Your Username must be prefixed with your workstation hostname (lookup with: `hostname -s`)
     
 * Important notes:
   * **The credentials are stored on the windows machine** for as long and the drive is mapped. If your SSH session ends, the drive will try to reconnect automatically using saved credentials when you reconnect again
