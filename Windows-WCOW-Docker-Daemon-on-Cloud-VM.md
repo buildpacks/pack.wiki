@@ -5,6 +5,9 @@ This is not a full Docker Desktop installation and the VM has only a minimal GUI
 **Total install time**: ~ 5 minutes
 
 ## Create your VM
+
+This will create a from-scratch Windows development VM to which you'll add Docker and some basic development tools and settings. Choose either GCP or Azure depending on your preference.
+
 ### Google Cloud Platform
 Create a new instance 
 
