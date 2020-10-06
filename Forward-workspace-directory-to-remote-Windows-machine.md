@@ -21,8 +21,6 @@ These goal of this option is to allow this workflow:
   make  # <or other command>
   ```
 
-This walks you through setting up a local git remote pointing to a repo clone on your remote vm so you can repeatedly push changes.
-
 This setup is simple and good for slow connections. It requires repeated steps every time you want to sync but makes building/running commands as fast as possible.
 
 ### On Windows machine
