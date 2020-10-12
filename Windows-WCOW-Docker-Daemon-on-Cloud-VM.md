@@ -41,7 +41,7 @@ az group create \
 az vm create \
   --name docker-windows \
   --admin-username dockeruser \
-  --image MicrosoftWindowsServer:WindowsServerSemiAnnual:Datacenter-Core-1809-with-Containers-smalldisk:1809.0.20190826 \
+  --image MicrosoftWindowsServer:WindowsServer:2019-Datacenter-Core-with-Containers-smalldisk:2019.0.20190410 \
   --nsg-rule RDP \
   --storage-sku StandardSSD_LRS \
   --size Standard_B2s \
