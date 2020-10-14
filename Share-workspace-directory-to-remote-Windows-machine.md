@@ -147,5 +147,6 @@ This enables the Windows VM to "map" your workstation's shared folder as a Windo
   * Run `ssh` with `-v` during `New-SmbGlobalMapping` command. You should see a ssh debug message during the attempted connection. 
 * Error: `New-SmbGlobalMapping : The semaphore timeout period has expired.`
   * Disconnect and reconnect ssh
+  * Disable and Re-enable MacOS filesharing in System Preferences
 * SSH+SMB over an additional VPN causes very poor performance. This appears [unavoidable](https://www.equinux.com/us/faq/1617/2/Why-is-file-access-so-much-slower-over-VPN).
 
