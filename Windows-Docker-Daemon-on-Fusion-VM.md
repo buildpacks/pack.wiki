@@ -36,6 +36,11 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
     * Log-off/Restart VM if prompted by dialogs
     * Install Updates (Start Menu -> Type "Updates" -> Click "Check for Updates" -> Click "Install Now")
     * Enable Developer Mode (Start Menu -> Type "Dev" -> Click "Developer Settings" -> Select "Developer mode")
+1. Enable Remote Desktop
+    ```powershell
+    Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
+    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+    ```
 1. Install Docker for Windows
     ```powershell
     Install-Module -Name DockerMsftProvider -Repository PSGallery -Force
