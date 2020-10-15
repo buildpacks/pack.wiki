@@ -55,6 +55,9 @@ az network nsg rule update \
   --resource-group docker-windows-vms
 ```
 
+### Local VMware Fusion VM
+https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
+
 ## VM Setup instructions
 
 1. RDP into instance using IP Address, Username and Password from create step
