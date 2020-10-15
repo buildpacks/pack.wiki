@@ -56,6 +56,8 @@ az network nsg rule update \
 ```
 
 ### Local VMware Fusion VM
+The use a local VM instead, follow these instructions to configure a Windows 2019 Server Evaluation VM.
+
 https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
 
 ## VM Setup instructions
