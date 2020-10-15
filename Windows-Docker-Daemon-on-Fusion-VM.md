@@ -16,31 +16,32 @@ Allow a MacOS workstation to run a local Docker for Windows daemon in a VMware F
         * Enable NAT: Allow virtual machines ... (using NAT)
         * Subnet IP: 192.168.2.0
         * Click Apply
-1. Download Windows 10 ISO Image
-    * Windows 10 LTSC 2019
+1. Download Windows Server 2019 VHD Image
+    * https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2019
+    * VHD Image
     * English, 64-bit
-1. Install Windows 10 VM
-    * File -> New -> Pick Windows 10 iso
-    * During installation: 
-        * Choose: Windows 10 Enterprise
+1. Install Windows VM
+    * File -> Import -> Choose File -> Pick your VHD
     * Customize Settings:
-        * Save to default location
-        * Change Network Adapter to use your new network adapter (ex: vmnet2)
-        * Change RAM to at least 8192: Customized Settings -> Processors...
-        * Enabled nested virtualization: Customize Settings -> Processors... -> Advanced Options -> Enable hypervisor applications...
-1. Start Windows 10 VM
+        * General: 
+          * Memory: 4GB or more
+          * CPU: 2 processors or more
+          * Enable hypervisor applications
+        * Network Adapter: use your new network adapter (ex: vmnet2)
+1. Start Windows VM
 1. Optional: Shutdown, Create Snapshot, Restart, Login
 
-## On Windows 10 VM
+## On Windows VM
 1. Perform First-time VM setup
     * Log-off/Restart VM if prompted by dialogs
     * Install Updates (Start Menu -> Type "Updates" -> Click "Check for Updates" -> Click "Install Now")
     * Enable Developer Mode (Start Menu -> Type "Dev" -> Click "Developer Settings" -> Select "Developer mode")
-1. Download Docker for Windows
-    * https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
 1. Install Docker for Windows
-    * Check "Enable Hyper-V Windows Features..."
-    * Click "Close and Restart" at the end 
+    ```powershell
+    Install-Module -Name DockerMsftProvider -Repository PSGallery -Force
+    Install-Package -Name docker -ProviderName DockerMsftProvider -Force
+    Restart-Computer -Force
+    ```
 1. Log in again after machine reboots
     * Wait for Docker to start
     * Note: some versions require an extra reboot to enable Hyper-V 
