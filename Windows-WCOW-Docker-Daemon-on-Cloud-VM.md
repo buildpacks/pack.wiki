@@ -110,9 +110,6 @@ az network nsg rule update \
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
     ' | Out-File $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
-    # Reload path for newly installed commands
-    . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
-
     # Install chocolately dependencies
     Install-Package -Force chocolatey
     Install-ChocolateySoftware
@@ -121,6 +118,9 @@ az network nsg rule update \
     # Add git-* commands to PATH
     $currentPath = (Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH -Value "$currentPath;c:\Program Files\git\mingw64\bin\"
+
+    # Reload path for newly installed commands
+    . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Install richgo
     go get -u github.com/kyoh86/richgo
