@@ -113,7 +113,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     echo '
     $env:PATH=(Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" -Name PATH).Path
     $env:PATH+=";"+(Get-ItemProperty -Path "HKCU:\Environment" -Name PATH).Path
-    ' | Out-File $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+    ' | Out-File -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Install chocolately dependencies
     Install-Package -Force chocolatey
@@ -132,7 +132,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     echo '
     Set-Alias go -Value richgo
     $env:GOCMD="richgo"
-    ' | Out-File -Append $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+    ' | Out-File -Append -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
@@ -143,13 +143,20 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
     Restart-Service docker
 
-    # Add Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
-    if (!(Resolve-DnsName host.docker.internal -ErrorAction SilentlyContinue)) {
-      echo "${IPAddress} host.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+    # Add initial Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
+    if (!(Get-Content -Path C:\Windows\System32\drivers\etc\hosts | Select-String "host.docker.internal")) {
+      echo "${IPAddress} host.docker.internal" | Out-File -FilePath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
     }
-    if (!(Resolve-DnsName gateway.docker.internal -ErrorAction SilentlyContinue)) {
-      echo "${IPAddress} gateway.docker.internal" | Out-File -Filepath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
+    if (!(Get-Content -Path C:\Windows\System32\drivers\etc\hosts | Select-String "gateway.docker.internal")) {
+      echo "${IPAddress} gateway.docker.internal" | Out-File -FilePath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
     }
+
+    # Update Docker Desktop DNS helpers IP address on each new terminal
+    echo '
+    $NewIPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+    ((Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw) -replace ".* host.docker.internal","$NewIPAddress host.docker.internal") | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
+    ((Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw) -replace ".* gateway.docker.internal","$NewIPAddress gateway.docker.internal") | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
+    ' | Out-File -Append -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Set Git defaults to POSIX
     git config --global core.autocrlf false
