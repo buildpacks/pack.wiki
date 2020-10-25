@@ -137,16 +137,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     # Reload path for newly installed commands
     . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
-    # Lookup primary interface address    
-    $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
-
-    # Configure Docker to allow local IP as insecure registry
-    $dockerConfig = @{}
-    $dockerConfig."insecure-registries" = @("${IPAddress}/32")
-    ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
-    Restart-Service docker
-
-    # Add/update Docker Desktop DNS helpers IP address on each new terminal
+    # Add/update Docker Desktop DNS helpers and config IP address on each new terminal
     echo '
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
