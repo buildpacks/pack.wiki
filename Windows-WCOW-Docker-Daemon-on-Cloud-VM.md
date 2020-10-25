@@ -146,17 +146,20 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     ConvertTo-Json -InputObject $dockerConfig | Set-Content c:\ProgramData\docker\config\daemon.json -Encoding Ascii
     Restart-Service docker
 
-    # Add initial Docker Desktop DNS helpers (https://docs.docker.com/docker-for-mac/networking/#:~:text=host.docker.internal)
-    if (!(Get-Content -Path C:\Windows\System32\drivers\etc\hosts | Select-String "host.docker.internal")) {
-      echo "${IPAddress} host.docker.internal" | Out-File -FilePath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-    }
-    if (!(Get-Content -Path C:\Windows\System32\drivers\etc\hosts | Select-String "gateway.docker.internal")) {
-      echo "${IPAddress} gateway.docker.internal" | Out-File -FilePath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
-    }
-
     # Add/update Docker Desktop DNS helpers IP address on each new terminal
     echo '
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+
+    $config=@{}
+    if (Test-Path C:\ProgramData\docker\config\daemon.json) {
+      $config=(Get-Content C:\ProgramData\docker\config\daemon.json | ConvertFrom-json)
+    }
+    if (!(Get-Member -InputObject $config -Name "insecure-registries")) {
+      Add-Member -InputObject $config -NotePropertyName "insecure-registries" -NotePropertyValue @()
+    }
+    $config."insecure-registries" = @("$IPAddress/32")
+    ConvertTo-json $config | Out-File -Encoding ASCII C:\ProgramData\docker\config\daemon.json
+
     $hostsContent=(Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw)
     $hostsContent=($hostsContent -replace ".* host.docker.internal gateway.docker.internal","")
     $hostsContent += "
