@@ -160,7 +160,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     $hostsContent=(Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw)
     $hostsContent=($hostsContent -replace ".* host.docker.internal gateway.docker.internal","")
     $hostsContent += "
-${IPAddress} host.docker.internal gateway.docker.internal"
+    ${IPAddress} host.docker.internal gateway.docker.internal"
     $hostsContent | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
     ' | Out-File -Append -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
