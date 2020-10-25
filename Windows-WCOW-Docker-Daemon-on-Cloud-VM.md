@@ -134,6 +134,9 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     $env:GOCMD="richgo"
     ' | Out-File -Append -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
     
+    # Reload path for newly installed commands
+    . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+
     # Lookup primary interface address    
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
@@ -151,12 +154,18 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
       echo "${IPAddress} gateway.docker.internal" | Out-File -FilePath C:\Windows\System32\drivers\etc\hosts -Append -Encoding utf8
     }
 
-    # Update Docker Desktop DNS helpers IP address on each new terminal
+    # Add/update Docker Desktop DNS helpers IP address on each new terminal
     echo '
-    $NewIPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
-    ((Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw) -replace ".* host.docker.internal","$NewIPAddress host.docker.internal") | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
-    ((Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw) -replace ".* gateway.docker.internal","$NewIPAddress gateway.docker.internal") | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
+    $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
+    $hostsContent=(Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw)
+    $hostsContent=($hostsContent -replace ".* host.docker.internal gateway.docker.internal","")
+    $hostsContent += "
+${IPAddress} host.docker.internal gateway.docker.internal"
+    $hostsContent | Out-File -Encoding ASCII -FilePath C:\Windows\System32\drivers\etc\hosts
     ' | Out-File -Append -FilePath $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+
+    # Reload path for newly installed commands
+    . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
     # Set Git defaults to POSIX
     git config --global core.autocrlf false
