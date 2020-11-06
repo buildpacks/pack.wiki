@@ -16,7 +16,7 @@ Create a new instance
 gcloud compute instances create \
   docker-windows \
   --machine-type=e2-custom-4-4096 \
-  --image=windows-server-1809-dc-core-for-containers-v20200813 \
+  --image=windows-server-2019-dc-core-for-containers-v20201013 \
   --image-project=windows-cloud \
   --boot-disk-size=32GB \
   --boot-disk-type=pd-ssd
