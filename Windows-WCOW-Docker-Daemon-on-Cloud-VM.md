@@ -100,7 +100,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     # Content below can be copy-pasted in bulk
 
     # Allow scripts to be run
-    Set-ExecutionPolicy -ExecutionPolicy Unrestricted
+    Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force
 
     # Set timezone to UTC
     Set-Timezone -Id UTC
