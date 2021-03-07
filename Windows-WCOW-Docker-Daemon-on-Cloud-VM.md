@@ -145,10 +145,7 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     if (Test-Path C:\ProgramData\docker\config\daemon.json) {
       $config=(Get-Content C:\ProgramData\docker\config\daemon.json | ConvertFrom-json)
     }
-    if (!(Get-Member -InputObject $config -Name "insecure-registries")) {
-      Add-Member -InputObject $config -NotePropertyName "insecure-registries" -NotePropertyValue @()
-    }
-    $config."insecure-registries" = @("$IPAddress/32")
+    $config["insecure-registries"] = @("$IPAddress/32")
     ConvertTo-json $config | Out-File -Encoding ASCII C:\ProgramData\docker\config\daemon.json
 
     $hostsContent=(Get-Content -Path C:\Windows\System32\drivers\etc\hosts -Raw)
