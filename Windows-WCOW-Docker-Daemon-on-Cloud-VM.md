@@ -26,6 +26,7 @@ gcloud compute reset-windows-password docker-windows --user dockeruser
 ```
 
 * RDP available with Chrome at https://console.cloud.google.com/compute/instances
+* Latest image version: `gcloud compute images list --filter=name=windows-server-2019-dc-core-for-containers`
 
 ### Microsoft Azure
 Create a new instance
@@ -54,6 +55,7 @@ az network nsg rule update \
   --destination-port-ranges 22 3389 \
   --resource-group docker-windows-vms
 ```
+* Latest image version (choose highest version): `az vm image list --all --publisher MicrosoftWindowsServer --offer WindowsServer --sku 2019-Datacenter-Core-with-Containers-smalldisk`
 
 ### Local VMware Fusion VM
 The use a local VM instead, follow these instructions to configure a Windows 2019 Server Evaluation VM.
