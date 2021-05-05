@@ -147,6 +147,10 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     echo '
     $IPAddress=(Get-NetIPAddress -InterfaceAlias ((Get-NetRoute "0.0.0.0/0").InterfaceAlias) -AddressFamily IPv4)[0].IPAddress
 
+    if (!(Get-NetfirewallRule -DisplayName test-registry)) {
+      New-NetfirewallRule -DisplayName test-registry -LocalAddress $IPAddress
+    }
+
     $config=@{}
     if (Test-Path C:\ProgramData\docker\config\daemon.json) {
       $config=(Get-Content C:\ProgramData\docker\config\daemon.json | ConvertFrom-json)
