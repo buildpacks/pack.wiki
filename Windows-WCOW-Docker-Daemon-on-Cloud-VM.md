@@ -164,6 +164,9 @@ https://github.com/buildpacks/pack/wiki/Windows-Docker-Daemon-on-Fusion-VM
     # Reload path for newly installed commands
     . $env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
+    # Restart for new settings
+    Restart-Service docker
+
     # Set Git defaults to POSIX
     git config --global core.autocrlf false
     git config --global core.eol lf
